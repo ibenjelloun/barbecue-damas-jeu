@@ -10,7 +10,7 @@ img, video { max-width: 100%; display: block; }
 .logo { width: min(260px, 60%); height: auto; margin: 0 auto; }
 .hero h1 { margin: .5rem 0 .25rem; font-size: clamp(2.6rem, 9vw, 6.2rem); line-height: 1.05; color: #f2b033; text-shadow: 0 5px 0 var(--red), 0 12px 30px #000; }
 .hero h1 span { white-space: nowrap; }
-.slogan { max-width: 40rem; margin: .75rem auto; font-size: 1.2rem; text-shadow: 0 1px 4px #000; }
+.slogan { max-width: 48rem; margin: .75rem auto; font-size: 1.2rem; text-shadow: 0 1px 4px #000; }
 .count { display: inline-block; margin: .25rem 0 1rem; padding: .4rem 1.2rem; border-radius: 999px; background: rgba(0,0,0,.45); border: 1px solid var(--gold); font-weight: bold; font-variant-numeric: tabular-nums; }
 .count[hidden] { display: none; }
 .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin: 0; }
