@@ -1,0 +1,38 @@
+:root { --cream: #fbf1df; --ink: #3a2418; --red: #9e1b2f; --gold: #e8a93a; --night: #1f2a4d; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 1.05rem/1.55 "Trebuchet MS", "Segoe UI", system-ui, sans-serif; }
+img, video { max-width: 100%; display: block; }
+
+.hero { background: linear-gradient(90deg, rgba(31,20,14,.86), rgba(31,20,14,.45) 60%, rgba(31,20,14,.15)), url(img/hero.webp) center / cover; color: #fff; }
+.hero-in { max-width: 1100px; margin: auto; padding: 3rem 1.25rem 4rem; }
+.hero h1 { margin: 0; width: min(440px, 100%); }
+.hero h1 img { height: auto; }
+.slogan { max-width: 30rem; font-size: 1.2rem; text-shadow: 0 1px 4px #000; }
+.buttons { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+.button { display: inline-block; background: var(--red); color: #fff; border: 2px solid var(--gold); border-radius: 999px; padding: .75rem 1.6rem; font-weight: bold; text-decoration: none; }
+.button:hover, .button:focus-visible { background: #bd2440; }
+.button.ghost { background: rgba(0,0,0,.35); }
+
+section { max-width: 1100px; margin: auto; padding: 3rem 1.25rem 0; scroll-margin-top: 1rem; }
+h2 { text-align: center; color: var(--red); font-size: 1.9rem; margin: 0 0 .75rem; }
+.lead { text-align: center; max-width: 42rem; margin: 0 auto 1.75rem; }
+video { width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; background: #000; border: 4px solid var(--gold); }
+
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 1rem; }
+figure { margin: 0; }
+figure img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 4px 14px rgba(58,36,24,.25); }
+figcaption { text-align: center; font-size: .95rem; padding-top: .35rem; }
+
+.dishes { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: .75rem; text-align: center; font-size: .95rem; }
+.dishes img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+
+.downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 1.25rem; }
+.downloads article { background: #fff; border-radius: 14px; border-top: 6px solid var(--red); padding: 1.5rem; text-align: center; box-shadow: 0 4px 14px rgba(58,36,24,.15); }
+.downloads h3 { margin: 0; font-size: 1.5rem; }
+.note { font-size: .9rem; opacity: .8; text-align: center; }
+
+footer { margin-top: 3rem; background: var(--night); color: #fff; text-align: center; padding: 1rem; font-size: .9rem; }
+footer a { color: var(--gold); }
+.cooks img { aspect-ratio: 3 / 4; }
