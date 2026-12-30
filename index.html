@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barbecue Damas — le jeu de cuisine syrienne à partager</title>
-<meta name="description" content="Un jeu de cuisine syrienne pour 1 à 4 personnes, sur le même canapé ou en réseau local. Gratuit, pour Windows et Android.">
-<meta property="og:title" content="Barbecue Damas">
-<meta property="og:description" content="Ça grille à Damas ! Un jeu de cuisine de 1 à 4, pour Windows et Android.">
+<title>Bonne année 2027 ! — Barbecue Damas, le jeu de cuisine à partager</title>
+<meta name="description" content="Treize amis, un barbecue syrien et personne pour la vaisselle. Un jeu gratuit de 1 à 4 personnes, pour Windows et Android. Bonne année 2027 !">
+<meta property="og:title" content="Bonne année 2027 ! — Barbecue Damas">
+<meta property="og:description" content="Treize amis, un barbecue syrien et personne pour la vaisselle. Gratuit, pour Windows et Android.">
 <meta property="og:image" content="https://ibenjelloun.github.io/barbecue-damas-jeu/img/share.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="img/icon.png">
@@ -15,21 +15,46 @@
 <body>
 
 <header class="hero">
+  <canvas id="sky" aria-hidden="true"></canvas>
   <div class="hero-in">
-    <h1><img src="img/logo.webp" alt="Barbecue Damas" width="900"></h1>
-    <p class="slogan">Un jeu de cuisine syrienne, joyeux, gourmand et à partager.<br>De 1 à 4 personnes, sur le même canapé ou en réseau local.</p>
+    <img class="logo" src="img/logo.webp" alt="Barbecue Damas" width="900">
+    <h1>Bonne année <span>2027</span>&nbsp;!</h1>
+    <p class="slogan">Treize amis, un barbecue syrien et personne pour faire la vaisselle.<br>Le jeu gratuit pour bien commencer l’année, de 1 à 4 personnes.</p>
+    <p class="count" id="count" hidden></p>
     <p class="buttons">
       <a class="button" href="#telecharger">Télécharger le jeu</a>
       <a class="button ghost" href="#video">Voir la vidéo</a>
     </p>
   </div>
+  <img class="brigade" src="img/brigade.webp" alt="Les treize cuisiniers du jeu">
 </header>
 
 <main>
 <section id="video">
+  <h2>31 décembre, 23&nbsp;h&nbsp;59…</h2>
   <video controls preload="none" poster="img/video.jpg" playsinline>
     <source src="img/video.mp4" type="video/mp4">
   </video>
+</section>
+
+<section>
+  <h2>Leurs bonnes résolutions</h2>
+  <p class="lead">Choisissez votre cuisinier parmi les treize. Leurs promesses pour 2027 n’engagent qu’eux.</p>
+  <ul class="cooks">
+    <li><img src="img/cooks/amir.webp" alt="" width="360" height="480" loading="lazy"><b>Amir</b><span>Arrêter de fumer… les aubergines.</span></li>
+    <li><img src="img/cooks/yanis.webp" alt="" width="360" height="480" loading="lazy"><b>Yanis</b><span>Poser les assiettes au lieu de les smasher.</span></li>
+    <li><img src="img/cooks/romain.webp" alt="" width="360" height="480" loading="lazy"><b>Romain</b><span>Ne plus proposer de camembert dans les falafels.</span></li>
+    <li><img src="img/cooks/abdelhalim.webp" alt="" width="360" height="480" loading="lazy"><b>Abdelhalim</b><span>Rester zen. Au moins jusqu’au 2&nbsp;janvier.</span></li>
+    <li><img src="img/cooks/jeremy.webp" alt="" width="360" height="480" loading="lazy"><b>Jeremy</b><span>Respecter la limite de vitesse en cuisine.</span></li>
+    <li><img src="img/cooks/thomas.webp" alt="" width="360" height="480" loading="lazy"><b>Thomas</b><span>Apprendre la vaisselle au chien.</span></li>
+    <li><img src="img/cooks/simon.webp" alt="" width="360" height="480" loading="lazy"><b>Simon</b><span>Partager son baklava avec le peuple.</span></li>
+    <li><img src="img/cooks/lucas.webp" alt="" width="360" height="480" loading="lazy"><b>Lucas</b><span>Se coucher avant 4&nbsp;h du matin.</span></li>
+    <li><img src="img/cooks/alexandre.webp" alt="" width="360" height="480" loading="lazy"><b>Alexandre</b><span>Ne plus goûter la crème. Dès demain.</span></li>
+    <li><img src="img/cooks/florian.webp" alt="" width="360" height="480" loading="lazy"><b>Florian</b><span>Se raser. C’est une promesse de campagne.</span></li>
+    <li><img src="img/cooks/eloi.webp" alt="" width="360" height="480" loading="lazy"><b>Eloi</b><span>Retrouver la fourchette perdue dans ses cheveux.</span></li>
+    <li><img src="img/cooks/rafael.webp" alt="" width="360" height="480" loading="lazy"><b>Rafael</b><span>Ne plus jongler avec les kebbés.</span></li>
+    <li><img src="img/cooks/ismail.webp" alt="" width="360" height="480" loading="lazy"><b>Ismail</b><span>Apprendre à tourner à droite.</span></li>
+  </ul>
 </section>
 
 <section>
@@ -37,11 +62,9 @@
   <p class="lead">Coupez, grillez, servez avant que les clients s’impatientent. Vingt cuisines, de la cour fleurie d’une vieille maison de Damas au pied de la citadelle de Haleb, et un mode Entraînement pour débuter.</p>
   <div class="shots">
     <figure><img src="img/damas.webp" alt="Une cuisine de Damas" loading="lazy"><figcaption>Damas, dans la cour</figcaption></figure>
-    <figure><img src="img/haleb.webp" alt="Quatre cuisiniers au travail" loading="lazy"><figcaption>À quatre autour du feu</figcaption></figure>
-    <figure><img src="img/nuit.webp" alt="Une cuisine de Haleb le soir" loading="lazy"><figcaption>Haleb, à la tombée de la nuit</figcaption></figure>
-    <figure><img src="img/terrasse.webp" alt="Une cuisine près de la fontaine" loading="lazy"><figcaption>Près de la fontaine</figcaption></figure>
+    <figure><img src="img/haleb.webp" alt="Quatre cuisiniers au travail le soir" loading="lazy"><figcaption>Haleb, à quatre autour du feu</figcaption></figure>
+    <figure><img src="img/nuit.webp" alt="Une cuisine au sol plein de savon" loading="lazy"><figcaption>Du savon partout&nbsp;: ça glisse&nbsp;!</figcaption></figure>
     <figure><img src="img/portes.webp" alt="Le choix des cuisiniers" loading="lazy"><figcaption>Qui cuisine ?</figcaption></figure>
-    <figure><img src="img/createur.webp" alt="La création d’un cuisinier" loading="lazy"><figcaption>Créez vos cuisiniers</figcaption></figure>
   </div>
 </section>
 
@@ -65,24 +88,9 @@
   </ul>
 </section>
 
-<section>
-  <h2>Choisissez votre cuisinier</h2>
-  <p class="lead">Ou créez le vôtre : visage, coiffure, tenue, couleurs.</p>
-  <ul class="dishes cooks">
-    <li><img src="img/cooks/abousamir.webp" alt="" loading="lazy">Abou Samir</li>
-    <li><img src="img/cooks/oumkhaled.webp" alt="" loading="lazy">Oum Khaled</li>
-    <li><img src="img/cooks/karim.webp" alt="" loading="lazy">Karim</li>
-    <li><img src="img/cooks/rima.webp" alt="" loading="lazy">Rima</li>
-    <li><img src="img/cooks/nizar.webp" alt="" loading="lazy">Nizar</li>
-    <li><img src="img/cooks/yara.webp" alt="" loading="lazy">Yara</li>
-    <li><img src="img/cooks/salma.webp" alt="" loading="lazy">Teta Salma</li>
-    <li><img src="img/cooks/mounir.webp" alt="" loading="lazy">Haj Mounir</li>
-  </ul>
-</section>
-
 <section id="telecharger">
-  <h2>Télécharger</h2>
-  <p class="lead">Gratuit. Toujours la dernière version<span id="version"></span>.</p>
+  <h2>Votre cadeau de nouvel an</h2>
+  <p class="lead">Gratuit, et sans emballage à jeter. Toujours la dernière version<span id="version"></span>.</p>
   <div class="downloads">
     <article>
       <h3>Windows</h3>
@@ -99,6 +107,10 @@
   </div>
   <p class="note">Pour jouer à plusieurs appareils, ils doivent être sur le même réseau et avoir la même version du jeu. Le jeu n’envoie rien sur Internet.</p>
 </section>
+<section class="wish">
+  <h2>De la joie, des amis et du rab de hommos</h2>
+  <p>Toute la brigade vous souhaite une très bonne année 2027&nbsp;!<br><small>La vaisselle, on verra l’année prochaine.</small></p>
+</section>
 </main>
 
 <footer>
@@ -111,6 +123,53 @@ fetch("https://api.github.com/repos/ibenjelloun/barbecue-damas-jeu/releases/late
   .then(r => r.ok ? r.json() : null)
   .then(r => { if (r) document.getElementById("version").textContent = " : " + r.tag_name.replace(/^v/, ""); })
   .catch(() => {});
+
+// The last days of 2026: how long until midnight, where the visitor is.
+const count = document.getElementById("count"), midnight = new Date(2027, 0, 1);
+const two = n => String(n).padStart(2, "0");
+function tell() {
+  const left = Math.ceil((midnight - Date.now()) / 1000);
+  count.hidden = left <= 0;
+  if (left <= 0) return;
+  const days = Math.floor(left / 86400), hours = Math.floor(left / 3600) % 24;
+  count.textContent = "Minuit dans " + (days ? days + " j " : "") + two(hours) + " h " + two(Math.floor(left / 60) % 60) + " min " + two(left % 60) + " s";
+  setTimeout(tell, 1000);
+}
+tell();
+
+// Fireworks behind the title; none for who prefers less movement, and only while they can be seen.
+const sky = document.getElementById("sky"), pen = sky.getContext("2d");
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const colours = ["#f2b033", "#e8622a", "#4fd0d2", "#ff6b7a", "#f3e6cc"];
+  let sparks = [], next = 0, last = 0, seen = true;
+  new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(sky);
+  const fit = () => { sky.width = sky.clientWidth; sky.height = sky.clientHeight; };
+  addEventListener("resize", fit);
+  fit();
+  requestAnimationFrame(function draw(now) {
+    requestAnimationFrame(draw);
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (!seen) return;
+    if (now > next) {
+      next = now + 500 + Math.random() * 900;
+      const x = Math.random() * sky.width, y = sky.height * (0.08 + Math.random() * 0.4), colour = colours[Math.floor(Math.random() * colours.length)];
+      const speed = 90 + Math.random() * 110;
+      for (let i = 0; i < 44; i++) {
+        const a = i / 44 * Math.PI * 2, v = speed * (i % 2 ? 1 : 0.6);
+        sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1.6, colour });
+      }
+    }
+    pen.clearRect(0, 0, sky.width, sky.height);
+    sparks = sparks.filter(s => (s.life -= dt) > 0);
+    for (const s of sparks) {
+      s.x += s.vx * dt; s.y += s.vy * dt; s.vx *= 1 - dt; s.vy += 50 * dt - s.vy * dt;
+      pen.globalAlpha = Math.min(1, s.life);
+      pen.fillStyle = s.colour;
+      pen.beginPath(); pen.arc(s.x, s.y, 2.6, 0, 7); pen.fill();
+    }
+  });
+}
 </script>
 </body>
 </html>
